@@ -1,6 +1,6 @@
 <?php
-require_once '../config/database.php';
-require_once '../includes/functions.php';
+require_once '/config/database.php';
+require_once '/includes/functions.php';
 
 requireAdmin();
 
@@ -34,7 +34,7 @@ if (isset($_GET['delete'])) {
 $products = $pdo->query("SELECT * FROM products ORDER BY id DESC")
                 ->fetchAll(PDO::FETCH_ASSOC);
 
-include '../includes/header.php';
+include '/includes/header.php';
 ?>
 
 <h1>Manage Products</h1>
@@ -66,4 +66,4 @@ include '../includes/header.php';
     </div>
 <?php endforeach; ?>
 
-<?php include '../includes/footer.php'; ?>
+<?php include '/includes/footer.php'; ?>

@@ -1,6 +1,6 @@
 <?php
-require_once '../config/database.php';
-require_once '../includes/functions.php';
+require_once '/config/database.php';
+require_once '/includes/functions.php';
 
 requireAdmin();
 
@@ -8,7 +8,7 @@ $messages = $pdo->query(
     "SELECT * FROM messages ORDER BY created_at DESC"
 )->fetchAll(PDO::FETCH_ASSOC);
 
-include '../includes/header.php';
+include '/includes/header.php';
 ?>
 
 <h1>Customer Messages</h1>
@@ -23,4 +23,4 @@ include '../includes/header.php';
     </div>
 <?php endforeach; ?>
 
-<?php include '../includes/footer.php'; ?>
+<?php include '/includes/footer.php'; ?>

@@ -1,6 +1,6 @@
 <?php
-require_once '../config/database.php';
-require_once '../includes/functions.php';
+require_once '/config/database.php';
+require_once '/includes/functions.php';
 
 requireAdmin();
 
@@ -8,7 +8,7 @@ $productCount = $pdo->query("SELECT COUNT(*) FROM products")->fetchColumn();
 $messageCount = $pdo->query("SELECT COUNT(*) FROM messages")->fetchColumn();
 $userCount = $pdo->query("SELECT COUNT(*) FROM users")->fetchColumn();
 
-include '../includes/header.php';
+include '/includes/header.php';
 ?>
 
 <h1>Admin Dashboard</h1>
@@ -32,4 +32,4 @@ include '../includes/header.php';
     </div>
 </div>
 
-<?php include '../includes/footer.php'; ?>
+<?php include '/includes/footer.php'; ?>
