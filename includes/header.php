@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/functions.php';
+require_once  '/functions.php';
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -12,22 +12,22 @@ require_once __DIR__ . '/functions.php';
 <body>
 
 <header class="header">
-    <a href="/ds-electronics/index.php" class="logo">D's <span>Electronics</span></a>
+    <a href="/index.php" class="logo">D's <span>Electronics</span></a>
 
     <nav>
-        <a href="/ds-electronics/index.php">Home</a>
-        <a href="/ds-electronics/products.php">Products</a>
-        <a href="/ds-electronics/about.php">About</a>
-        <a href="/ds-electronics/contact.php">Contact</a>
+        <a href="/index.php">Home</a>
+        <a href="/products.php">Products</a>
+        <a href="/about.php">About</a>
+        <a href="/contact.php">Contact</a>
 
         <?php if (isLoggedIn()): ?>
             <?php if (isAdmin()): ?>
-                <a href="/ds-electronics/admin/index.php">Admin</a>
+                <a href="/admin/index.php">Admin</a>
             <?php endif; ?>
-            <a href="/ds-electronics/logout.php">Logout</a>
+            <a href="/logout.php">Logout</a>
         <?php else: ?>
-            <a href="/ds-electronics/login.php">Login</a>
-            <a href="/ds-electronics/register.php">Register</a>
+            <a href="/login.php">Login</a>
+            <a href="/register.php">Register</a>
         <?php endif; ?>
     </nav>
 </header>
