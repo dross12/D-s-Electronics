@@ -4,6 +4,6 @@
     <p>&copy; <?php echo date("Y"); ?> D's Electronics. All rights reserved.</p>
 </footer>
 
-<script src="/ds-electronics/js/script.js"></script>
+<script src="/js/script.js"></script>
 </body>
 </html>
