@@ -1,17 +1,56 @@
-<?php include "includes/header.php"; ?>
+<?php
 
-<section class="content-section">
-    <h1>About D's Electronics</h1>
+$pageTitle = "About Us";
 
-    <p>
-        D's Electronics is a technology store created to provide customers
-        with access to useful electronic products and accessories.
-    </p>
+require __DIR__ . '/includes/header.php';
 
-    <p>
-        Our goal is to make it easier for customers to explore technology
-        products, learn about available items and contact the store.
-    </p>
+?>
+
+<section class="page-intro">
+
+<span class="eyebrow">ABOUT OUR BUSINESS</span>
+
+<h1>Technology Made Simple.</h1>
+
+<p>
+D's Electronics is an electronics store concept
+focused on providing customers with quality
+technology products and a convenient shopping experience.
+</p>
+
 </section>
 
-<?php include 'includes/footer.php'; ?>
+<section class="about-panel">
+
+<div>
+
+<h2>Our Mission</h2>
+
+<p>
+Our mission is to make modern technology
+accessible by providing a range of useful electronics
+for everyday activities.
+</p>
+
+<h2>Our Vision</h2>
+
+<p>
+We aim to create a reliable electronics shopping
+experience where customers can discover products,
+compare options and place orders conveniently.
+</p>
+
+<a href="/D-s-Electronics/products.php"
+class="btn btn-primary">
+Explore Products
+</a>
+
+</div>
+
+<img
+src="https://images.unsplash.com/photo-1550009158-9ebf69173e03?w=1000"
+alt="Electronics store">
+
+</section>
+
+<?php require __DIR__ . '/includes/footer.php'; ?>

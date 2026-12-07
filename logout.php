@@ -1,9 +1,11 @@
 <?php
-require_once "includes/functions.php";
+
+require_once __DIR__ . '/includes/functions.php';
 
 $_SESSION = [];
+
 session_destroy();
 
-header("Location: index.php");
+header("Location: /D-s-Electronics/index.php");
+
 exit;
-?>

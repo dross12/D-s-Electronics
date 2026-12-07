@@ -1,14 +1,16 @@
 document.addEventListener("DOMContentLoaded", function () {
-    const forms = document.querySelectorAll("form");
 
-    forms.forEach(function (form) {
-        form.addEventListener("submit", function () {
-            const button = form.querySelector('button[type="submit"]');
+    const menuToggle = document.getElementById("menuToggle");
+    const mainNav = document.getElementById("mainNav");
 
-            if (button) {
-                button.disabled = true;
-                button.textContent = "Please wait...";
-            }
+    if (menuToggle && mainNav) {
+
+        menuToggle.addEventListener("click", function () {
+
+            mainNav.classList.toggle("open");
+
         });
-    });
+
+    }
+
 });

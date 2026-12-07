@@ -1,35 +1,92 @@
 <?php
+
 require_once __DIR__ . '/functions.php';
+
+$pageTitle = $pageTitle ?? "D's Electronics";
+$flash = getFlash();
+
 ?>
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>D's Electronics</title>
-    <link rel="stylesheet" href="style.css"> 
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title><?= e($pageTitle) ?> | D's Electronics</title>
+
+<link rel="stylesheet"
+href="/D-s-Electronics/style.css">
+
 </head>
+
 <body>
 
-<header class="header">
-    <a href="/index.php" class="logo">D's <span>Electronics</span></a>
+<div class="topbar">
+Grenada's Technology Store | Quality Electronics
+</div>
 
-    <nav>
-        <a href="/index.php">Home</a>
-        <a href="/products.php">Products</a>
-        <a href="/about.php">About</a>
-        <a href="/contact.php">Contact</a>
+<header class="site-header">
 
-        <?php if (isLoggedIn()): ?>
-            <?php if (isAdmin()): ?>
-                <a href="/admin/index.php">Admin</a>
-            <?php endif; ?>
-            <a href="/logout.php">Logout</a>
-        <?php else: ?>
-            <a href="/login.php">Login</a>
-            <a href="/register.php">Register</a>
-        <?php endif; ?>
-    </nav>
+<a href="/D-s-Electronics/index.php" class="brand">
+<span class="brand-mark">D</span>
+
+<span>
+D'S ELECTRONICS
+<small>TECHNOLOGY MADE SIMPLE</small>
+</span>
+</a>
+
+<button class="menu-toggle" id="menuToggle">☰</button>
+
+<nav id="mainNav">
+
+<a href="/D-s-Electronics/index.php">Home</a>
+
+<a href="/D-s-Electronics/products.php">Shop</a>
+
+<a href="/D-s-Electronics/about.php">About</a>
+
+<a href="/D-s-Electronics/contact.php">Contact</a>
+
+<?php if (adminUser()): ?>
+
+<a href="/D-s-Electronics/admin/index.php">Dashboard</a>
+
+<?php endif; ?>
+
+</nav>
+
+<div class="header-actions">
+
+<a href="/D-s-Electronics/cart.php">
+Cart (<?= cartCount() ?>)
+</a>
+
+<?php if (loggedIn()): ?>
+
+<a href="/D-s-Electronics/account.php">Account</a>
+
+<a href="/D-s-Electronics/logout.php">Logout</a>
+
+<?php else: ?>
+
+<a href="/D-s-Electronics/login.php">Login</a>
+
+<?php endif; ?>
+
+</div>
+
 </header>
 
 <main class="container">
+
+<?php if ($flash): ?>
+
+<div class="alert <?= e($flash['type']) ?>">
+<?= e($flash['message']) ?>
+</div>
+
+<?php endif; ?>

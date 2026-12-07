@@ -1,54 +1,89 @@
 <?php
-require_once "config/database.php";
-require_once "includes/functions.php";
 
-$error = "";
+require_once __DIR__ . '/config/database.php';
+
+$error = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+
     $name = trim($_POST['name'] ?? '');
     $email = trim($_POST['email'] ?? '');
     $password = $_POST['password'] ?? '';
 
-    if ($name === '' || !filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($password) < 8) {
-        $error = "Enter a valid name and email. Password must be at least 8 characters.";
+    if (!$name ||
+        !filter_var($email, FILTER_VALIDATE_EMAIL) ||
+        strlen($password) < 8) {
+
+        $error = "Enter a valid name, email and password of at least 8 characters.";
+
     } else {
+
         try {
-            $hash = password_hash($password, PASSWORD_DEFAULT);
 
             $stmt = $pdo->prepare(
-                "INSERT INTO users (name, email, password) VALUES (?, ?, ?)"
+                "INSERT INTO users (name,email,password)
+                 VALUES (?,?,?)"
             );
 
-            $stmt->execute([$name, $email, $hash]);
+            $stmt->execute([
+                $name,
+                $email,
+                password_hash($password, PASSWORD_DEFAULT)
+            ]);
 
-            header("Location: login.php");
+            setFlash("Account created successfully.");
+
+            header("Location: /D-s-Electronics/login.php");
             exit;
+
         } catch (PDOException $e) {
-            $error = "That email address may already be registered.";
+
+            $error = "This email may already be registered.";
+
         }
+
     }
+
 }
 
-include "includes/header.php";
+$pageTitle = "Register";
+
+require __DIR__ . '/includes/header.php';
+
 ?>
 
-<h1>Create an Account</h1>
+<div class="auth-wrap">
+
+<form method="POST" class="form-card auth-card">
+
+<h1>Create Account</h1>
 
 <?php if ($error): ?>
-    <p class="error"><?php echo clean($error); ?></p>
+
+<div class="alert error"><?= e($error) ?></div>
+
 <?php endif; ?>
 
-<form method="POST" class="form-card">
-    <label>Full Name</label>
-    <input type="text" name="name" required>
+<label>Full Name</label>
+<input type="text" name="name" required>
 
-    <label>Email Address</label>
-    <input type="email" name="email" required>
+<label>Email Address</label>
+<input type="email" name="email" required>
 
-    <label>Password</label>
-    <input type="password" name="password" minlength="8" required>
+<label>Password</label>
+<input type="password" name="password" minlength="8" required>
 
-    <button class="btn" type="submit">Register</button>
+<button class="btn btn-primary btn-block">
+Register
+</button>
+
+<p>
+Already have an account?
+<a href="/D-s-Electronics/login.php">Login</a>
+</p>
+
 </form>
 
-<?php include "includes/footer.php"; ?>
+</div>
+
+<?php require __DIR__ . '/includes/footer.php'; ?>
