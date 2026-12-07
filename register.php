@@ -1,6 +1,6 @@
 <?php
-require_once 'config/database.php';
-require_once 'includes/functions.php';
+require_once "config/database.php";
+require_once "includes/functions.php";
 
 $error = "";
 
@@ -29,7 +29,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-include 'includes/header.php';
+include "includes/header.php";
 ?>
 
 <h1>Create an Account</h1>
@@ -51,4 +51,4 @@ include 'includes/header.php';
     <button class="btn" type="submit">Register</button>
 </form>
 
-<?php include 'includes/footer.php'; ?>
+<?php include "includes/footer.php"; ?>

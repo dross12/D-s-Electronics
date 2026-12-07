@@ -1,5 +1,5 @@
 <?php
-require_once 'includes/functions.php';
+require_once "includes/functions.php";
 
 $_SESSION = [];
 session_destroy();

@@ -1,6 +1,6 @@
 <?php
-require_once 'config/database.php';
-require_once 'includes/functions.php';
+require_once "config/database.php";
+require_once "includes/functions.php";
 
 $error = "";
 
@@ -26,7 +26,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-include 'includes/header.php';
+include "includes/header.php";
 ?>
 
 <h1>Login</h1>

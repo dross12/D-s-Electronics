@@ -1,7 +1,7 @@
 <?php
-require_once 'config/database.php';
-require_once 'includes/functions.php';
-include 'includes/header.php';
+require_once "config/database.php";
+require_once "includes/functions.php";
+include "includes/header.php";
 
 $stmt = $pdo->query("SELECT * FROM products ORDER BY name ASC");
 $products = $stmt->fetchAll(PDO::FETCH_ASSOC);
@@ -24,4 +24,4 @@ $products = $stmt->fetchAll(PDO::FETCH_ASSOC);
     <?php endforeach; ?>
 </div>
 
-<?php include 'includes/footer.php'; ?>
+<?php include "includes/footer.php"; ?>
