@@ -8,7 +8,7 @@ $productCount = $pdo->query("SELECT COUNT(*) FROM products")->fetchColumn();
 $messageCount = $pdo->query("SELECT COUNT(*) FROM messages")->fetchColumn();
 $userCount = $pdo->query("SELECT COUNT(*) FROM users")->fetchColumn();
 
-include '/includes/header.php';
+include __DIR__ . '/includes/header.php';
 ?>
 
 <h1>Admin Dashboard</h1>
