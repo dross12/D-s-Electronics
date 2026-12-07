@@ -1,7 +1,7 @@
 <?php
-require_once 'config/database.php';
-require_once 'includes/functions.php';
-include 'includes/header.php';
+require_once "config/database.php";
+require_once "includes/functions.php";
+include "includes/header.php";
 
 $stmt = $pdo->query("SELECT * FROM products ORDER BY id DESC LIMIT 4");
 $products = $stmt->fetchAll(PDO::FETCH_ASSOC);

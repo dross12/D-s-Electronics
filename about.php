@@ -1,4 +1,4 @@
-<?php include 'includes/header.php'; ?>
+<?php include "includes/header.php"; ?>
 
 <section class="content-section">
     <h1>About D's Electronics</h1>
