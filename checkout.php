@@ -267,13 +267,6 @@ require __DIR__ . '/includes/header.php';
                 required
             ><?= e($_POST['address'] ?? '') ?></textarea>
 
-            <h3>Payment Method</h3>
-
-            <div class="payment-option">
-                <strong> Checkout</strong>
-                
-            </div>
-
             <button type="submit" class="btn btn-primary">
                 Place Order
             </button>
