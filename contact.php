@@ -1,5 +1,7 @@
+
 <?php
 
+require_once __DIR__ . '/includes/functions.php';
 require_once __DIR__ . '/config/database.php';
 
 $error = '';
@@ -11,14 +13,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $subject = trim($_POST['subject'] ?? '');
     $message = trim($_POST['message'] ?? '');
 
-    if ($name &&
+    if (
+        $name !== '' &&
         filter_var($email, FILTER_VALIDATE_EMAIL) &&
-        $message) {
+        $message !== ''
+    ) {
 
         $stmt = $pdo->prepare(
-            "INSERT INTO messages
-            (name,email,subject,message)
-            VALUES (?,?,?,?)"
+            "INSERT INTO messages (name, email, subject, message)
+             VALUES (?, ?, ?, ?)"
         );
 
         $stmt->execute([
@@ -35,10 +38,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     } else {
 
-        $error = "Please complete all required fields.";
+        $error = "Please complete all required fields correctly.";
 
     }
-
 }
 
 $pageTitle = "Contact";
@@ -48,36 +50,33 @@ require __DIR__ . '/includes/header.php';
 ?>
 
 <section class="page-intro">
-
-<h1>Contact Us</h1>
-
-<p>We would love to hear from you.</p>
-
+    <h1>Contact Us</h1>
+    <p>We would love to hear from you.</p>
 </section>
 
 <form method="POST" class="form-card contact-form">
 
-<?php if ($error): ?>
+    <?php if ($error): ?>
+        <div class="alert error">
+            <?= e($error) ?>
+        </div>
+    <?php endif; ?>
 
-<div class="alert error"><?= e($error) ?></div>
+    <label>Your Name</label>
+    <input type="text" name="name" required>
 
-<?php endif; ?>
+    <label>Email Address</label>
+    <input type="email" name="email" required>
 
-<label>Your Name</label>
-<input type="text" name="name" required>
+    <label>Subject</label>
+    <input type="text" name="subject">
 
-<label>Email Address</label>
-<input type="email" name="email" required>
+    <label>Message</label>
+    <textarea name="message" rows="6" required></textarea>
 
-<label>Subject</label>
-<input type="text" name="subject">
-
-<label>Message</label>
-<textarea name="message" rows="6" required></textarea>
-
-<button class="btn btn-primary">
-Send Message
-</button>
+    <button type="submit" class="btn btn-primary">
+        Send Message
+    </button>
 
 </form>
 
