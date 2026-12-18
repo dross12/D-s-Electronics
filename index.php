@@ -41,7 +41,7 @@ Explore Products
 <div class="hero-image">
 
 <img
-src="https://images.unsplash.com/photo-1498049794561-7780e7231661?w=1100"
+src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRIKk7Xwfzkbiq5jE3fOWKN9p4ShRGAjde1tzQ33LLQwQ&s=10"
 alt="Electronics collection">
 
 </div>
