@@ -18,7 +18,7 @@ $flash = getFlash();
     <title><?= e($pageTitle) ?> | D's Electronics</title>
 
     <!-- Correct CSS location -->
-    <link rel="stylesheet" href="/D-s-Electronics/css/style.css?v=43">
+    <link rel="stylesheet" href="/D-s-Electronics/style.css?v=43">
 </head>
 
 <body>
