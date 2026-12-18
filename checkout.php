@@ -270,7 +270,7 @@ require __DIR__ . '/includes/header.php';
             <h3>Payment Method</h3>
 
             <div class="payment-option">
-                <strong>Demo Checkout</strong>
+                <strong> Checkout</strong>
                 
             </div>
 
