@@ -271,10 +271,7 @@ require __DIR__ . '/includes/header.php';
 
             <div class="payment-option">
                 <strong>Demo Checkout</strong>
-                <p>
-                    This is a demonstration order.
-                    No real payment will be collected.
-                </p>
+                
             </div>
 
             <button type="submit" class="btn btn-primary">
