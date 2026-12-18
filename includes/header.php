@@ -48,9 +48,7 @@ $flash = getFlash();
         <a href="/D-s-Electronics/about.php">About</a>
         <a href="/D-s-Electronics/contact.php">Contact</a>
 
-        <?php if (adminUser()): ?>
-            <a href="/D-s-Electronics/admin/index.php">Dashboard</a>
-        <?php endif; ?>
+       
     </nav>
 
     <div class="header-actions">
