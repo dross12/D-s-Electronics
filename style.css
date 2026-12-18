@@ -848,14 +848,3 @@ body {
     color: #ffffff !important;
     border-color: #64748b;
 }
-body {
-    background: red !important;
-}
-
-.site-header {
-    background: black !important;
-}
-
-.hero {
-    background: purple !important;
-}
