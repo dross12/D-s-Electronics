@@ -1,65 +1,39 @@
-document.addEventListener("DOMContentLoaded", function () {
-
-    const menuToggle = document.getElementById("menuToggle");
-    const mainNav = document.getElementById("mainNav");
-
-    if (menuToggle && mainNav) {
-
-        menuToggle.addEventListener("click", function () {
-
-            mainNav.classList.toggle("open");
-
-        });
-
-    }
-
-});
-
-// D'S ELECTRONICS - DARK MODE
 
 document.addEventListener("DOMContentLoaded", function () {
 
     const toggle = document.getElementById("darkModeToggle");
-    const body = document.body;
 
-    // Load saved theme preference
+    if (!toggle) return;
+
     const savedTheme = localStorage.getItem("ds-electronics-theme");
 
     if (savedTheme === "dark") {
-        body.classList.add("dark-mode");
+        document.body.classList.add("dark-mode");
     }
 
-    function updateToggle() {
-        if (!toggle) return;
+    function updateButton() {
+        const isDark = document.body.classList.contains("dark-mode");
 
-        const darkMode = body.classList.contains("dark-mode");
+        toggle.textContent = isDark
+            ? "☀️ Light Mode"
+            : "🌙 Dark Mode";
+    }
 
-        toggle.innerHTML = darkMode
-            ? "Light Mode"
-            : "Dark Mode";
+    updateButton();
 
-        toggle.setAttribute(
-            "aria-pressed",
-            darkMode ? "true" : "false"
+    toggle.addEventListener("click", function () {
+
+        document.body.classList.toggle("dark-mode");
+
+        const isDark = document.body.classList.contains("dark-mode");
+
+        localStorage.setItem(
+            "ds-electronics-theme",
+            isDark ? "dark" : "light"
         );
-    }
 
-    updateToggle();
+        updateButton();
 
-    if (toggle) {
-        toggle.addEventListener("click", function () {
-
-            body.classList.toggle("dark-mode");
-
-            const darkMode = body.classList.contains("dark-mode");
-
-            localStorage.setItem(
-                "ds-electronics-theme",
-                darkMode ? "dark" : "light"
-            );
-
-            updateToggle();
-        });
-    }
+    });
 
 });
