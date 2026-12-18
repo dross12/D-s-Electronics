@@ -89,4 +89,13 @@ Cart (<?= cartCount() ?>)
 <?= e($flash['message']) ?>
 </div>
 
+<button
+    type="button"
+    id="darkModeToggle"
+    class="theme-toggle"
+    aria-label="Toggle dark mode"
+    aria-pressed="false">
+     Dark Mode
+</button>
+
 <?php endif; ?>

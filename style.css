@@ -510,3 +510,121 @@ th {
         flex-direction: column;
     }
 }
+
+
+   /* DARK MODE */
+   
+
+body.dark-mode {
+    --background: #080f1d;
+    --surface: #111c2e;
+    --dark: #eaf2ff;
+    --dark-secondary: #17243a;
+    --text: #e2e8f0;
+    --muted: #9aabc2;
+    --border: #26364d;
+    --shadow: 0 10px 35px rgba(0, 0, 0, .25);
+
+    background: var(--background);
+    color: var(--text);
+}
+
+.dark-mode section,
+.dark-mode main {
+    color: var(--text);
+}
+
+.dark-mode .product-card,
+.dark-mode .category-card,
+.dark-mode .feature-card,
+.dark-mode .form-container,
+.dark-mode .product-details,
+.dark-mode .cart-container,
+.dark-mode .table-container,
+.dark-mode .dashboard-card {
+    background: var(--surface);
+    border-color: var(--border);
+    color: var(--text);
+}
+
+.dark-mode .product-info h3,
+.dark-mode .section-title,
+.dark-mode .category-card h3,
+.dark-mode .feature-card h3,
+.dark-mode .product-details h1,
+.dark-mode .form-container h1,
+.dark-mode .form-container h2 {
+    color: var(--text);
+}
+
+.dark-mode input,
+.dark-mode select,
+.dark-mode textarea {
+    background: #17243a;
+    border-color: #34445d;
+    color: #fff;
+}
+
+.dark-mode input::placeholder,
+.dark-mode textarea::placeholder {
+    color: #94a3b8;
+}
+
+.dark-mode th {
+    background: #1e3150;
+    color: #fff;
+}
+
+.dark-mode td {
+    border-color: var(--border);
+}
+
+.dark-mode tr:hover td {
+    background: #1a2a40;
+}
+
+.dark-mode .product-category {
+    background: #1e3a5f;
+    color: #93c5fd;
+}
+
+.dark-mode .btn-secondary {
+    background: #1e3a5f;
+    color: #93c5fd;
+}
+
+.dark-mode .category-card:hover {
+    background: #1e3a5f;
+}
+
+/* Dark mode toggle button */
+
+.theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 15px;
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 30px;
+    background: #1e293b;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all .3s ease;
+}
+
+.theme-toggle:hover {
+    background: #2563eb;
+    transform: translateY(-2px);
+}
+
+.dark-mode .theme-toggle {
+    background: #e2e8f0;
+    color: #0f172a;
+    border-color: #cbd5e1;
+}
+
+.dark-mode .theme-toggle:hover {
+    background: #bfdbfe;
+}
